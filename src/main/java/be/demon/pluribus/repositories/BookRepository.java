@@ -1,0 +1,19 @@
+package be.demon.pluribus.repositories;
+
+import be.demon.pluribus.models.Book;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+import java.util.Optional;
+
+@Repository
+public interface BookRepository extends JpaRepository<Book, Long> {
+    @Query("SELECT b FROM Book b LEFT JOIN FETCH b.ratings")
+    List<Book> findAllWithRatings();
+
+    @Query("SELECT b FROM Book b LEFT JOIN FETCH b.ratings WHERE b.id = :id")
+    Optional<Book> findByIdWithRatings(@Param("id") Long id);
+}
